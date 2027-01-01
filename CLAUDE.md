@@ -85,7 +85,8 @@ itself). `yarn verify` is the gate, then the library build, the Storybook build 
 
 `ios/test.sh` is the iPhone half's one command. `gate` runs `swift test` for
 `ios/MineSweeperKit`, then the app's unit tests through `xcodebuild test` on the first
-available iPhone simulator. CI's macOS job (`iOS gate`) runs exactly that. `all` adds the UI
+available iPhone simulator on the newest iOS, passing over a device with its own runtime (the
+iPhone Duo). CI's macOS job (`iOS gate`) runs exactly that. `all` adds the UI
 tests, a win and a loss on a seeded board, and only `yarn verify` runs it. The UI tests are this
 repo's slow suite, and macOS runner minutes cost ten times Linux ones, so they stay out of CI
 (the `ci` skill, `LIN/LIN-20`). There is no browser end-to-end suite.

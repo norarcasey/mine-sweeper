@@ -15,11 +15,14 @@ here="$(cd "$(dirname "$0")" && pwd)"
 
 swift test --package-path "$here/MineSweeperKit"
 
-# The first available iPhone simulator: runners and laptops have different ones.
+# The first available iPhone simulator on the newest iOS: runners and laptops
+# have different ones. A device with a runtime of its own (the iPhone Duo's is
+# iOS-27-2-iPhone19-4) is passed over, or its name would sort first (MINE-11).
 device="$(xcrun simctl list devices available --json | /usr/bin/python3 -c '
-import json, sys
+import json, re, sys
 runtimes = json.load(sys.stdin)["devices"]
-ios = sorted((k for k in runtimes if ".iOS-" in k), reverse=True)
+general = [k for k in runtimes if re.search(r"\.iOS-[0-9-]+$", k)]
+ios = sorted(general, key=lambda k: [int(n) for n in re.findall("[0-9]+", k)], reverse=True)
 for runtime in ios:
     for device in runtimes[runtime]:
         if device["name"].startswith("iPhone"):
